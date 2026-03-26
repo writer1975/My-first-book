@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Дві сонати між Дніпром і Віслою — Дмитро Торхов</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cormorant+SC:wght@300;400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0e0d0b;
+    --parchment: #f4f0e8;
+    --cream: #faf7f2;
+    --gold: #b8965a;
+    --gold-light: #d4b07a;
+    --muted: #7a7369;
+    --border: #ddd8ce;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 17px;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 48px,
+        rgba(184,150,90,0.07) 48px,
+        rgba(184,150,90,0.07) 49px
+      );
+    pointer-events: none;
+  }
+
+  .hero-ornament {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.2s;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(38px, 7vw, 88px);
+    line-height: 1.1;
+    color: var(--parchment);
+    max-width: 820px;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.5s;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-divider {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 48px auto;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.8s;
+  }
+
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(17px, 2.5vw, 22px);
+    color: rgba(244,240,232,0.65);
+    max-width: 620px;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 1s;
+  }
+
+  .hero-author {
+    margin-top: 56px;
+    font-family: 'Cormorant SC', serif;
+    font-size: 13px;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 1.2s;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 1.8s;
+  }
+
+  .hero-scroll span {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.1); }
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 100px 32px;
+  }
+
+  section.wide {
+    max-width: 1000px;
+  }
+
+  .section-label {
+    font-family: 'Cormorant SC', serif;
+    font-size: 11px;
+    letter-spacing: 0.45em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    max-width: 80px;
+  }
+
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(30px, 4vw, 46px);
+    line-height: 1.2;
+    margin-bottom: 32px;
+    color: var(--ink);
+  }
+
+  h2 em { font-style: italic; color: #4a3f2f; }
+
+  p {
+    color: #3a3530;
+    margin-bottom: 20px;
+    font-size: 16.5px;
+  }
+
+  /* ── QUOTE ── */
+  .pullquote {
+    border-left: 2px solid var(--gold);
+    padding: 24px 36px;
+    margin: 60px 0;
+    background: var(--parchment);
+  }
+
+  .pullquote p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(20px, 3vw, 28px);
+    line-height: 1.5;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  .pullquote cite {
+    display: block;
+    margin-top: 16px;
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+    font-style: normal;
+  }
+
+  /* ── SONATAS ── */
+  .sonatas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin: 60px 0;
+    background: var(--border);
+  }
+
+  .sonata {
+    background: var(--cream);
+    padding: 48px 40px;
+    position: relative;
+  }
+
+  .sonata:first-child { background: var(--ink); }
+
+  .sonata-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--gold);
+    opacity: 0.25;
+    position: absolute;
+    top: 24px;
+    right: 28px;
+  }
+
+  .sonata-composer {
+    font-family: 'Cormorant SC', serif;
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .sonata h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 24px;
+    line-height: 1.3;
+    margin-bottom: 20px;
+  }
+
+  .sonata:first-child h3 { color: var(--parchment); }
+  .sonata:first-child p { color: rgba(244,240,232,0.65); }
+
+  .sonata-tag {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    padding: 5px 14px;
+    border: 1px solid currentColor;
+    text-transform: uppercase;
+    margin-top: 16px;
+  }
+
+  .sonata:first-child .sonata-tag { color: var(--gold); }
+  .sonata:last-child .sonata-tag { color: var(--muted); }
+
+  /* ── CHAPTERS ── */
+  .chapters { margin: 48px 0; }
+
+  .chapter {
+    display: flex;
+    gap: 24px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: baseline;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .chapter.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .chapter-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    color: var(--gold);
+    min-width: 28px;
+    padding-top: 2px;
+  }
+
+  .chapter-body h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 20px;
+    margin-bottom: 6px;
+  }
+
+  .chapter-body p {
+    font-size: 14.5px;
+    color: var(--muted);
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  /* ── STATUS ── */
+  .status-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2px;
+    margin: 48px 0;
+    background: var(--border);
+  }
+
+  .status-card {
+    background: var(--cream);
+    padding: 32px 28px;
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .status-dot.pending { background: #c0a060; }
+  .status-dot.submitted { background: var(--gold); animation: pulse 2s ease-in-out infinite; }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .status-card h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 18px;
+    margin-bottom: 6px;
+  }
+
+  .status-card p {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  /* ── BIO ── */
+  .bio-wrap {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .bio-photo-placeholder {
+    aspect-ratio: 3/4;
+    background: var(--parchment);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .bio-photo-placeholder span {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
+    padding: 20px;
+  }
+
+  .bio-facts {
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .fact {
+    font-size: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .fact-label {
+    font-family: 'Cormorant SC', serif;
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  /* ── CONTACT ── */
+  .contact-section {
+    background: var(--ink);
+    text-align: center;
+    padding: 100px 32px;
+  }
+
+  .contact-section .section-label {
+    justify-content: center;
+    color: var(--gold);
+  }
+
+  .contact-section .section-label::after { display: none; }
+
+  .contact-section h2 {
+    color: var(--parchment);
+    max-width: 500px;
+    margin: 0 auto 40px;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 32px;
+    margin-top: 48px;
+  }
+
+  .contact-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .contact-item .label {
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+    font-family: 'Cormorant SC', serif;
+  }
+
+  .contact-item a {
+    color: var(--parchment);
+    text-decoration: none;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s;
+  }
+
+  .contact-item a:hover { border-color: var(--gold); }
+
+  .contact-item span.val {
+    color: var(--parchment);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.4s, padding 0.4s;
+  }
+
+  nav.scrolled {
+    background: rgba(14,13,11,0.95);
+    backdrop-filter: blur(8px);
+    padding: 14px 40px;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--gold);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(244,240,232,0.6);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── SEPARATOR ── */
+  .sep {
+    text-align: center;
+    padding: 20px;
+    color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    opacity: 0.5;
+    letter-spacing: 0.3em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    padding: 32px;
+    text-align: center;
+    font-size: 12px;
+    color: rgba(244,240,232,0.3);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    .sonatas { grid-template-columns: 1fr; }
+    .bio-wrap { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    section { padding: 72px 24px; }
+    .pullquote { padding: 20px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a class="nav-logo" href="#">Дві сонати</a>
+  <ul class="nav-links">
+    <li><a href="#about">Про книгу</a></li>
+    <li><a href="#structure">Структура</a></li>
+    <li><a href="#author">Автор</a></li>
+    <li><a href="#status">Статус</a></li>
+    <li><a href="#contact">Контакт</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="hero-ornament">Документальна проза · 2022–2026</p>
+  <h1 class="hero-title">Дві сонати між <em>Дніпром</em> і <em>Віслою</em></h1>
+  <div class="hero-divider"></div>
+  <p class="hero-sub">«Між берегами Дніпра та Вісли пролягає не лише географія, а й безкінечність людського чекання»</p>
+  <p class="hero-author">Дмитро Торхов · Нікополь</p>
+  <div class="hero-scroll">
+    <span>scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">Про книгу</p>
+  <h2>Хроніка мирного життя <em>під вогнем</em></h2>
+  <p>«Дві сонати між Дніпром і Віслою» — документальна проза, написана безпосередньо з прифронтового Нікополя: міста на правому березі Дніпра, за шість кілометрів від Запорізької атомної електростанції, яке перебуває під щоденними артилерійськими обстрілами.</p>
+  <p>Книга фіксує те, чого не може передати статистика: людську текстуру життя під вогнем — з 2022 по 2026 рік.</p>
+
+  <div class="pullquote">
+    <p>Що означає залишитись, коли всі йдуть? І повернутись — коли це стає вибором, а не поразкою?</p>
+    <cite>Центральне питання книги</cite>
+  </div>
+
+  <p>Нарратив розгортається двома паралельними лініями. Перша — особиста хроніка: автор залишається в Нікополі, поки його донька Саша евакуюється до Польщі, де здобуває ступінь магістра журналістики у Варшавському університеті. Друга — документальна панорама: від скіфських курганів і козацьких фортець до руйнування Каховської дамби.</p>
+  <p>Рукопис написаний у традиції репортажної есеїстики Риштарда Капусцінського — з іменами, зміненими для захисту тих, хто досі живе в тіні окупації. Він пропонує міжнародному читачеві не цифри жертв, а внутрішнє життя міста на війні.</p>
+
+  <div class="sonatas">
+    <div class="sonata">
+      <div class="sonata-num">I</div>
+      <p class="sonata-composer">Людвіг ван Бетховен</p>
+      <h3>Місячна соната</h3>
+      <p style="font-size:15px; line-height:1.65">Емблема тих, хто тримає дім у темряві. Нікополь. Залишитись.</p>
+      <div class="sonata-tag">Ті, хто лишився</div>
+    </div>
+    <div class="sonata">
+      <div class="sonata-num">II</div>
+      <p class="sonata-composer">Фридерик Шопен</p>
+      <h3>Соната № 2</h3>
+      <p style="color:var(--muted); font-size:15px; line-height:1.65">Образ вигнання і невідворотньої втрати. Варшава. Піти.</p>
+      <div class="sonata-tag">Ті, хто поїхав</div>
+    </div>
+  </div>
+
+  <p>Книга звертається безпосередньо до української діаспори — зокрема до понад мільйона українців, які нині живуть у Польщі — і торкається провини тих, хто вижив, труднощів побудови нового життя без зради старого, і питання, яке несе в собі кожна переміщена людина: де тепер дім?</p>
+</section>
+
+<div class="sep">· · ·</div>
+
+<!-- STRUCTURE -->
+<section id="structure" class="wide">
+  <p class="section-label">Структура</p>
+  <h2>Глави рукопису</h2>
+  <p style="color:var(--muted); margin-bottom: 8px;">54&thinsp;168 слів · Документальна нехудожня проза · Мова: українська</p>
+
+  <div class="chapters" id="chapterList">
+    <div class="chapter">
+      <div class="chapter-num">Пролог</div>
+      <div class="chapter-body">
+        <h4>Дике Поле</h4>
+        <p>Від скіфських курганів до фронтового Нікополя — географія, яка завжди була прикордонням.</p>
+      </div>
+    </div>
+    <div class="chapter">
+      <div class="chapter-num">І</div>
+      <div class="chapter-body">
+        <h4>Симфонія пилососів</h4>
+        <p>Жінки, які залишились. Щоденний ритм виживання під звуки, що заміщують тишу.</p>
+      </div>
+    </div>
+    <div class="chapter">
+      <div class="chapter-num">ІІ</div>
+      <div class="chapter-body">
+        <h4>Сімейний портрет із морем на тлі</h4>
+        <p>Ірина та Віталій. Евакуація до Сете, Франція. Сім'я, розрізана кордоном між рішенням і вимушеністю.</p>
+      </div>
+    </div>
+    <div class="chapter">
+      <div class="chapter-num">ІІІ</div>
+      <div class="chapter-body">
+        <h4>Наталія, яка залишила кота вдома</h4>
+        <p>Маленький акт незалежності як форма спротиву. Портрет однієї евакуації.</p>
+      </div>
+    </div>
+    <div class="chapter">
+      <div class="chapter-num">IV</div>
+      <div class="chapter-body">
+        <h4>Три дні у Варшаві</h4>
+        <p>Автор відвідує доньку. Зустріч двох реальностей — тих, хто залишився, і тих, хто поїхав.</p>
+      </div>
+    </div>
+    <div class="chapter">
+      <div class="chapter-num">V</div>
+      <div class="chapter-body">
+        <h4>Сповідь Василя Степановича</h4>
+        <p>Голос чоловіка, якого залишила війна. Вік. Рішення, яке не можна скасувати.</p>
+      </div>
+    </div>
+    <div class="chapter">
+      <div class="chapter-num">VI</div>
+      <div class="chapter-body">
+        <h4>Деметріо. Людина з краю Європи</h4>
+        <p>Портрет нікопольця, чиє ім'я несе в собі всю складність прикордонної ідентичності.</p>
+      </div>
+    </div>
+    <div class="chapter">
+      <div class="chapter-num">VII</div>
+      <div class="chapter-body">
+        <h4>Олександр: Круасан із Відня</h4>
+        <p>Повернення. Що привозить додому той, хто повертається.</p>
+      </div>
+    </div>
+    <div class="chapter">
+      <div class="chapter-num">Кода</div>
+      <div class="chapter-body">
+        <h4>Дві ріки, одна музика</h4>
+        <p>Фінальна зустріч двох ліній нарративу. Дніпро і Вісла. Бетховен і Шопен. Залишитись і повернутись.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep">· · ·</div>
+
+<!-- AUTHOR -->
+<section id="author">
+  <p class="section-label">Автор</p>
+  <div class="bio-wrap">
+    <div>
+      <div class="bio-photo-placeholder">
+        <span>Дмитро Торхов<br>Нікополь, 2026</span>
+      </div>
+    </div>
+    <div>
+      <h2>Дмитро <em>Торхов</em></h2>
+      <p>Журналіст і юрист. Народився 1975 року в Нікополі, Дніпропетровська область. Все життя мешкає в місті, яке стало темою його книги.</p>
+      <p>Працює юристом на металургійному підприємстві. Пише документальну прозу в традиції Риштарда Капусцінського — репортажну есеїстику, в якій особиста свідченість і документальна точність нероздільні.</p>
+      <p>Книга «Дві сонати між Дніпром і Віслою» написана безпосередньо з прифронтового Нікополя — міста, яке перебуває під щоденними артилерійськими обстрілами і розташоване за шість кілометрів від Запорізької АЕС.</p>
+
+      <div class="bio-facts">
+        <div class="fact">
+          <span class="fact-label">Місто</span>
+          <span>Нікополь, Дніпропетровська область, Україна</span>
+        </div>
+        <div class="fact">
+          <span class="fact-label">Мова рукопису</span>
+          <span>Українська (заплановано переклад польською, англійською, німецькою)</span>
+        </div>
+        <div class="fact">
+          <span class="fact-label">Обсяг</span>
+          <span>54&thinsp;168 слів · Рукопис завершено</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep">· · ·</div>
+
+<!-- STATUS -->
+<section id="status">
+  <p class="section-label">Видавничий статус</p>
+  <h2>Рукопис <em>на розгляді</em></h2>
+  <p>Рукопис завершено і подано до провідних українських видавництв. Заплановано переклади трьома мовами.</p>
+
+  <div class="status-grid">
+    <div class="status-card">
+      <div class="status-dot submitted"></div>
+      <h4>Лабораторія</h4>
+      <p>Подано 24 лютого 2026 · На розгляді</p>
+    </div>
+    <div class="status-card">
+      <div class="status-dot submitted"></div>
+      <h4>Віват</h4>
+      <p>Подано 14 березня 2026 · На розгляді</p>
+    </div>
+    <div class="status-card">
+      <div class="status-dot submitted"></div>
+      <h4>Темпора</h4>
+      <p>Подано 14 березня 2026 · На розгляді</p>
+    </div>
+    <div class="status-card">
+      <div class="status-dot submitted"></div>
+      <h4>Meridian Czernowitz</h4>
+      <p>Подано 14 березня 2026 · На розгляді</p>
+    </div>
+  </div>
+
+  <div class="pullquote" style="margin-top: 48px;">
+    <p>Рукопис подано на здобуття гранту Peterson Literary Fund — Emerging Writers Grant 2026 (Торонто, Канада). Фонд підтвердив відповідність рукопису всім критеріям програми.</p>
+    <cite>Peterson Literary Fund · Emerging Writers Grant · Дедлайн 31 березня 2026</cite>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <p class="section-label" style="justify-content:center; color:var(--gold)">Контакт</p>
+  <h2>З питань публікації та прав</h2>
+  <p style="color: rgba(244,240,232,0.55); max-width:480px; margin: 0 auto;">Автор відкритий до переговорів щодо видання, перекладу та публікації окремих розділів у виданнях.</p>
+
+  <div class="contact-links">
+    <div class="contact-item">
+      <span class="label">Email</span>
+      <a href="mailto:ukraine_lawyer@ukr.net">ukraine_lawyer@ukr.net</a>
+    </div>
+    <div class="contact-item">
+      <span class="label">Телефон</span>
+      <span class="val">+38 095 928 27 31</span>
+    </div>
+    <div class="contact-item">
+      <span class="label">Місто</span>
+      <span class="val">Нікополь, Україна</span>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 Дмитро Торхов · Усі права захищено
+</footer>
+
+<script>
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Chapter reveal on scroll
+  const chapters = document.querySelectorAll('.chapter');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  chapters.forEach(c => observer.observe(c));
+</script>
+</body>
+</html>
